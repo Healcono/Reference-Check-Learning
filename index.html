@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reference Check | آزمایشگاه ارزیابی شواهد</title>
+<title>Reference Check | آزمایشگاه ارزیابی شواهد | نسخهٔ ۵</title>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <style>
-/* RTL research lab layout; preserve the existing palette for this iteration. */
+/* Base structural styles; the design-system overrides follow below. */
 :root{--navy:#020B20;--deep:#071B40;--royal:#123B83;--electric:#1265F5;--cyan:#25B9FF;--ice:#9BEAFF;--text:#EAF8FF;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:radial-gradient(ellipse at 50% -10%,var(--royal),var(--deep) 35%,var(--navy) 75%) var(--navy);color:var(--text);font-family:"B Nazanin","BNazanin",Tahoma,sans-serif;font-size:16px;line-height:1.9;min-height:100vh}
@@ -36,11 +36,329 @@ main{display:grid;gap:14px}.dashboard-grid,.level-grid,.metric-grid{display:grid
 .level-card,.metric-card,.report{border:1px solid var(--royal);border-radius:12px;padding:14px;background:#020B2066}.level-card h3,.metric-card h3{margin:0 0 6px;color:var(--ice);font-size:1.05rem}
 .level-card p,.metric-card p{margin:4px 0}.level-card button{margin-top:8px}.level-card[aria-disabled=true]{opacity:.66}
 .meter{height:9px;overflow:hidden;border-radius:8px;background:var(--navy);margin:7px 0}.meter i{display:block;height:100%;background:var(--cyan)}
-.confidence{margin:12px 0;padding:10px;border:1px solid var(--royal);border-radius:10px}.confidence button[aria-pressed=true]{outline:2px solid var(--ice);outline-offset:2px}
 .timer{font-variant-numeric:tabular-nums;font-weight:700}.locked{opacity:.65}.badge-list{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.badge-list li{border:1px solid var(--cyan);border-radius:999px;padding:4px 12px}
 .report{margin:12px 0}.scenario{border-inline-start:4px solid var(--cyan);padding:10px 14px;margin:10px 0;background:#020B2055}
 .status-note{padding:9px 12px;border:1px dashed var(--cyan);border-radius:10px}.mission-progress{font-size:.92rem;color:var(--ice)}
 @media(max-width:560px){.wrap{padding-top:12px}header{gap:10px}.logo img{width:88px}h1{font-size:1.55rem}nav{gap:6px}nav button{flex:1 1 auto;padding:7px 9px}.card{padding:14px}.level-grid,.dashboard-grid,.metric-grid{grid-template-columns:1fr}}
+</style>
+<style>
+:root{
+  --burgundy:#672B3D;
+  --wine:#421E2D;
+  --navy:#263B55;
+  --gold:#B99A65;
+  --ivory:#F7F3EA;
+  --warm-gray:#E5E1DA;
+  --emerald:#16866B;
+  --amber:#D39A35;
+  --muted-red:#C34F57;
+  --research-blue:#4779AA;
+  --text:#2E3033;
+  --font-primary:"B Nazanin","BNazanin",Tahoma,sans-serif
+}
+*{box-sizing:border-box}
+html,body,button,input,textarea,select{
+  font-family:var(--font-primary)
+}
+body{
+  background:
+    radial-gradient(circle at 18% 22%,rgba(103,43,61,.10),transparent 28rem),
+    radial-gradient(circle at 82% 72%,rgba(185,154,101,.10),transparent 24rem),
+    var(--ivory);
+  color:var(--text);
+  color-scheme:light;
+  font-size:17px;
+  line-height:1.85
+}
+#bg{
+  z-index:0;
+  opacity:.22
+}
+.wrap{
+  position:relative;
+  z-index:1;
+  max-width:980px;
+  padding-top:0
+}
+@keyframes academic-enter{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes gold-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(185,154,101,0)}
+  50%{box-shadow:0 0 0 5px rgba(185,154,101,.14)}
+}
+.card{
+  animation:academic-enter .38s ease-out both
+}
+.level-card,.metric-card,.badge-list li{
+  animation:academic-enter .42s ease-out both
+}
+.level-card:nth-child(2),.metric-card:nth-child(2){animation-delay:.06s}
+.level-card:nth-child(3),.metric-card:nth-child(3){animation-delay:.12s}
+.level-card:nth-child(4),.metric-card:nth-child(4){animation-delay:.18s}
+.level-card:nth-child(5),.metric-card:nth-child(5){animation-delay:.24s}
+.bar i,.meter i{
+  transition:width .55s cubic-bezier(.22,.61,.36,1)
+}
+.badge-list li{
+  transition:transform .18s ease,border-color .18s ease
+}
+.badge-list li:hover{
+  transform:translateY(-2px);
+  border-color:var(--burgundy)
+}
+.banner.good{
+  animation:academic-enter .32s ease-out both,gold-pulse 1.8s ease-in-out 1
+}
+header{
+  position:relative;
+  margin-inline:-16px;
+  margin-bottom:18px;
+  padding:22px 16px 18px;
+  background:var(--wine);
+  border-bottom:4px solid var(--gold);
+  box-shadow:0 3px 12px rgba(66,30,45,.12)
+}
+header>div{flex:1 1 520px}
+.logo{
+  background:#fff;
+  border:1px solid var(--warm-gray);
+  border-radius:12px;
+  padding:7px;
+  box-shadow:none
+}
+.logo img{width:108px}
+h1,h2,h3{
+  color:var(--wine)
+}
+h1{
+  color:#FFFDF8;
+  font-size:2.05rem;
+  line-height:1.35
+}
+.en{
+  color:#E4D6C2;
+  font-size:1rem
+}
+header p:not(.en){
+  color:#F7F3EA
+}
+nav{
+  width:100%;
+  margin:16px 0 0;
+  padding:8px;
+  background:#FFFDF8;
+  border:1px solid var(--warm-gray);
+  border-radius:10px
+}
+button{
+  color:var(--text);
+  background:#FFFDF8;
+  border:1px solid var(--warm-gray);
+  border-radius:8px;
+  transition:background-color .18s ease,border-color .18s ease,transform .18s ease
+}
+button:hover:not(:disabled){
+  border-color:var(--burgundy);
+  background:#FDFCFA
+}
+button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible,a:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px
+}
+button[aria-pressed=true],.primary{
+  background:var(--burgundy);
+  border-color:var(--burgundy);
+  color:#fff;
+  box-shadow:inset 0 -3px 0 rgba(66,30,45,.25)
+}
+nav button[aria-pressed=true]{
+  position:relative
+}
+nav button[aria-pressed=true]::after{
+  content:"";
+  position:absolute;
+  right:12px;
+  bottom:3px;
+  left:12px;
+  height:2px;
+  background:var(--gold)
+}
+.card{
+  background:#FFFDF8;
+  border:1px solid var(--warm-gray);
+  border-radius:12px;
+  box-shadow:0 8px 24px rgba(66,30,45,.06)
+}
+.claim{
+  border:1px solid #CFC4B2;
+  border-color:var(--warm-gray);
+  border-radius:8px;
+  background:var(--ivory);
+  color:var(--text)
+}
+.opts button{
+  border:1px solid var(--warm-gray);
+  background:#FFFDF8
+}
+.opts button:hover:not(:disabled){
+  border-color:var(--burgundy);
+  background:#FBF7EF
+}
+.opts button.ok,.claim button.ok{
+  border:2px solid var(--emerald);
+  background:#EDF7F3;
+  box-shadow:none
+}
+.opts button.no,.claim button.no{
+  border:2px solid var(--muted-red);
+  background:#FFF4F4
+}
+a{color:var(--research-blue)}
+.bar,.meter{
+  background:var(--warm-gray)
+}
+.bar i,.meter i{
+  background:var(--burgundy)
+}
+table{background:#FFFDF8}
+td,th{
+  border-bottom-color:var(--warm-gray)
+}
+th{color:var(--navy)}
+.banner{
+  border-width:1px;
+  border-style:solid;
+  border-radius:8px;
+  font-size:1.08rem
+}
+.banner .icon{color:#fff}
+.banner.good{
+  background:#EFF7F3;
+  border-color:var(--emerald);
+  color:#12634F
+}
+.banner.good .icon{background:var(--emerald)}
+.banner.bad{
+  background:#FFF3F4;
+  border-color:var(--muted-red);
+  color:#84343B
+}
+.banner.bad .icon{background:var(--muted-red)}
+.level-card,.metric-card,.report{
+  border:1px solid var(--warm-gray);
+  background:#FFFDF8
+}
+.level-card h3,.metric-card h3{
+  color:var(--navy)
+}
+.level-card[aria-disabled=true]{opacity:.68}
+.badge-list li{
+  border-color:var(--gold);
+  background:#FBF7EC;
+  color:#6D5835
+}
+.scenario{
+  border-inline-start:4px solid var(--burgundy);
+  background:#FDFBF6
+}
+.status-note{
+  border:1px solid #CFC4B2;
+  background:#FBF7EF
+}
+.mission-progress,.timer,.src{color:var(--navy)}
+.links li{padding-block:3px}
+.links a{font-weight:700}
+footer{
+  color:var(--navy);
+  border-top:1px solid var(--warm-gray);
+  padding-top:16px
+}
+#snd,#motion{
+  color:var(--navy);
+  background:#FFFDF8
+}
+@media(max-width:560px){
+  body{font-size:16px}
+  .wrap{padding-inline:12px}
+  header{
+    margin-inline:-12px;
+    padding:16px 12px
+  }
+  h1{font-size:1.55rem}
+  nav{gap:6px}
+  nav button{padding:7px 8px}
+  .card{padding:14px}
+  .logo img{width:82px}
+}
+@media(prefers-reduced-motion:reduce){
+  button,.badge-list li,.bar i,.meter i{transition:none}
+  .card,.level-card,.metric-card,.badge-list li,.banner{animation:none}
+}
+</style>
+<style>
+:root{
+  --navy:#071b40;
+  --deep:#fff;
+  --royal:#d7e1ef;
+  --electric:#245edb;
+  --cyan:#147d9b;
+  --ice:#173f70;
+  --text:#243247;
+  color-scheme:light
+}
+body{background:var(--navy);color:#eaf8ff;font-size:16px;line-height:1.65}
+.wrap{max-width:980px;padding-block:14px}
+header{margin:0 0 12px;padding:14px 0;background:transparent;border:0;box-shadow:none}
+header h1{color:#9beaff}
+header .en{color:#66d5f3}
+header p:not(.en){color:#eaf8ff}
+h2,h3{color:#234e7e}
+p{margin:4px 0}
+nav{margin:12px 0;padding:0;background:transparent;border:0}
+button{color:var(--text);background:#fff;border-color:var(--royal);padding:6px 12px}
+button:hover:not(:disabled){background:#f1f6ff;border-color:var(--cyan)}
+button[aria-pressed=true],.primary{background:var(--electric);border-color:var(--electric);color:#fff}
+nav button[aria-pressed=true]::after{background:#9beaff}
+.card{background:#fffffff2;color:var(--text);border-color:var(--royal);border-radius:16px;padding:14px;box-shadow:0 8px 28px #173f7018}
+.claim{border:1px solid #b6c8e3;border-inline-start:4px solid var(--electric);border-radius:10px;padding:8px 12px;margin:8px 0;background:#e6efff;color:#243b50}
+.opts button{background:#fff;border-color:#cbd7e6}
+.opts button:hover:not(:disabled){background:#f1f6ff}
+.opts button.ok,.claim button.ok{border-color:#5ee6a8;background:#effaf4}
+.opts button.no,.claim button.no{border-color:#ff8fa3;background:#fff3f5}
+#game h2{font-size:1.4rem;color:#173f70;margin-top:4px}
+#game .claim{font-size:1.08rem;line-height:1.65}
+.level-card,.metric-card,.report{background:#edf3ff;border-color:#c2d3ea}
+.level-card h3,.metric-card h3{color:#234e7e}
+.claim,.scenario,.status-note{box-shadow:none}
+.scenario{border-inline-start-color:var(--electric);background:#eaf2ff}
+.status-note{border-color:#b9dbe3;background:#f1f8fa}
+.storage-note{margin:8px 0;padding:8px 12px;border-inline-start:3px solid var(--cyan);background:#f1f8fa;color:#42617d}
+.next-step{margin:12px 0;padding:14px;border:1px solid #abc4e8;border-radius:12px;background:#e6efff}
+.next-step h3{margin:0 0 6px}
+.next-step p{margin:4px 0 10px}
+.question-note{font-size:.92rem;color:#526b86}
+details{margin-top:8px;padding:8px 10px;border:1px solid var(--royal);border-radius:8px;background:#f8fafc}
+details summary{color:#234e7e;font-weight:600;cursor:pointer}
+details ul{margin:6px 0 0}
+.mission-progress,.timer,.src{color:#42617d}
+.bar,.meter{background:#e4eaf2}
+.bar i,.meter i{background:var(--electric)}
+table{background:#fff}
+td,th{border-bottom-color:var(--royal);padding:6px}
+th{color:#234e7e}
+a{color:#126a91}
+footer{margin-top:18px;padding-top:12px;color:#c4d2e3;border-color:#ffffff30}
+#snd,#motion{color:var(--text);background:#fff}
+#bg{opacity:.55}
+@media(max-width:560px){
+  .wrap{padding-top:12px}
+  header{margin:0 0 10px;padding:10px 0}
+  .card{padding:14px}
+  .level-grid,.dashboard-grid,.metric-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -79,7 +397,7 @@ main{display:grid;gap:14px}.dashboard-grid,.level-grid,.metric-grid{display:grid
 </section>
 <section id="links" class="card" aria-label="وب‌سایت‌های مفید" hidden><h2>وب‌سایت‌های مفید</h2><p>پیوندها در زبانه تازه باز می‌شوند.</p><h2 style="margin-top:18px">بررسی پس‌گیری مقاله و اعتبار مجله</h2><ul class="links"><li><a href="https://retractiondatabase.org" target="_blank" rel="noopener noreferrer"><bdi>Retraction Watch Database</bdi></a><br>جست‌وجوی مقالات پس‌گرفته‌شده با عنوان، نویسنده یا DOI</li><li><a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener noreferrer"><bdi>PubMed</bdi></a><br>یافتن مقاله و دیدن برچسب Retracted</li><li><a href="https://thinkchecksubmit.org" target="_blank" rel="noopener noreferrer"><bdi>Think. Check. Submit.</bdi></a><br>چک‌لیست ارزیابی اعتبار مجله</li></ul><h2 style="margin-top:18px">گایدلاین‌های نگارش و رفرنس‌دهی</h2><ul class="links"><li><a href="https://www.icmje.org/recommendations/" target="_blank" rel="noopener noreferrer"><bdi>ICMJE Recommendations</bdi></a><br>توصیه‌های نگارش مقالات پزشکی، شامل رفرنس‌دهی</li><li><a href="https://www.equator-network.org" target="_blank" rel="noopener noreferrer"><bdi>EQUATOR Network</bdi></a><br>راهنمای گزارش انواع مطالعه، مانند CONSORT، STROBE و PRISMA</li><li><a href="https://apastyle.apa.org" target="_blank" rel="noopener noreferrer"><bdi>APA Style</bdi></a><br>راهنمای رسمی سبک APA</li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK7256/" target="_blank" rel="noopener noreferrer"><bdi>Citing Medicine (NLM)</bdi></a><br>مرجع قالب منابع در سبک NLM و ونکوور</li></ul><h2 style="margin-top:18px">آمار و گزارش‌های بین‌المللی</h2><ul class="links"><li><a href="https://www.who.int/data/gho" target="_blank" rel="noopener noreferrer"><bdi>WHO Global Health Observatory</bdi></a><br>داده‌های سلامت کشورها و جهان</li><li><a href="https://www.cochranelibrary.com" target="_blank" rel="noopener noreferrer"><bdi>Cochrane Library</bdi></a><br>مرورهای نظام‌مند</li></ul><h2 style="margin-top:18px">GBD و IDF</h2><ul class="links"><li><a href="https://www.healthdata.org/research-analysis/gbd" target="_blank" rel="noopener noreferrer"><bdi>IHME: Global Burden of Disease (GBD)</bdi></a><br>معرفی مطالعه بار جهانی بیماری‌ها</li><li><a href="https://www.healthdata.org/data-visualization/gbd-compare" target="_blank" rel="noopener noreferrer"><bdi>GBD Compare</bdi></a><br>مقایسه نموداری کشورها، بیماری‌ها و عوامل خطر</li><li><a href="https://vizhub.healthdata.org/gbd-results/" target="_blank" rel="noopener noreferrer"><bdi>GBD Results</bdi></a><br>برآوردهای بار جهانی بیماری‌ها</li><li><a href="https://diabetesatlas.org" target="_blank" rel="noopener noreferrer"><bdi>IDF Diabetes Atlas</bdi></a><br>برآوردهای دیابت</li><li><a href="https://idf.org" target="_blank" rel="noopener noreferrer"><bdi>International Diabetes Federation (IDF)</bdi></a><br>وب‌سایت رسمی فدراسیون بین‌المللی دیابت</li></ul><h2 style="margin-top:18px">منابع ملی ایران</h2><ul class="links"><li><a href="https://nihr.tums.ac.ir" target="_blank" rel="noopener noreferrer"><bdi>مؤسسه ملی تحقیقات سلامت</bdi></a><br>گزارش‌ها و پیمایش‌های ملی سلامت، مانند STEPS</li><li><a href="https://www.amar.org.ir" target="_blank" rel="noopener noreferrer"><bdi>مرکز آمار ایران</bdi></a><br>آمار رسمی جمعیت و خانوار</li></ul><p>پیدا نشدن مقاله در پایگاه پس‌گیری، به‌تنهایی اعتبار آن را تضمین نمی‌کند.</p></section>
 </main>
-<footer>طراحی و توسعه: <a href="https://crc.modares.ac.ir/crc" target="_blank" rel="noopener noreferrer">مرکز پژوهشی سلامت و سبک زندگی</a><button type="button" id="motion"></button></footer>
+<footer><p>طراح و توسعه‌دهنده: دکتر فاطمه زارعی، عضو هیئت علمی دانشکده علوم پزشکی دانشگاه تربیت مدرس</p><p>حمایت: <a href="https://crc.modares.ac.ir/crc" target="_blank" rel="noopener noreferrer">مرکز پژوهشی سلامت و سبک زندگی</a></p><button type="button" id="motion"></button></footer>
 </div>
 <script>
 /* ---------- data: edit wording freely; feedback stays attached through ids ---------- */
@@ -234,9 +552,26 @@ const QUESTIONS=[
    {"id": "o2", "text": "واژه «همه» را حفظ کنم چون نتیجه مثبت است", "why": "جهت نتیجه، محدودیت جمعیت و طراحی را برطرف نمی‌کند."},
    {"id": "o3", "text": "یک استناد نامرتبط دیگر اضافه کنم", "why": "ارجاع بیشتر بدون شواهد مستقیم و متناسب، تعمیم افراطی را اصلاح نمی‌کند."}]},
 {"id": "q34", "stage": 4, "prompt": "نویسنده یافته مقاله را بیش از حد قطعی بیان کرده است؛ چه اصلاحی مناسب‌تر است؟", "claim": "مطالعه مشاهده‌ای فرضی بین دو متغیر ارتباط گزارش کرده، اما متن می‌گوید یکی «باعث» دیگری شده است.", "explanation": "طراحی مشاهده‌ای می‌تواند ارتباط را نشان دهد، اما به‌تنهایی علیت را اثبات نمی‌کند؛ زبان نتیجه را با طراحی، مخدوش‌گرها و عدم‌قطعیت هماهنگ کنید.", "answerId": "o1", "optionCount": 3, "options": [
-   {"id": "o1", "text": "از «همراه بود» استفاده کنم و محدودیت استنباط علّی را ذکر کنم"},
-   {"id": "o2", "text": "«باعث شد» را حفظ کنم چون مقاله داوری شده است", "why": "داوری مقاله، طراحی مشاهده‌ای را به آزمایش علّی تبدیل نمی‌کند."},
-   {"id": "o3", "text": "نتیجه را قطعی اعلام کنم و محدودیت‌ها را حذف کنم", "why": "حذف محدودیت‌ها قدرت شواهد را بیش از واقع نشان می‌دهد."}]}
+    {"id": "o1", "text": "از «همراه بود» استفاده کنم و محدودیت استنباط علّی را ذکر کنم"},
+    {"id": "o2", "text": "«باعث شد» را حفظ کنم چون مقاله داوری شده است", "why": "داوری مقاله، طراحی مشاهده‌ای را به آزمایش علّی تبدیل نمی‌کند."},
+    {"id": "o3", "text": "نتیجه را قطعی اعلام کنم و محدودیت‌ها را حذف کنم", "why": "حذف محدودیت‌ها قدرت شواهد را بیش از واقع نشان می‌دهد."}]},
+{"id": "q35", "stage": 0, "prompt": "این جمله چه نوع ادعایی است؟", "claim": "«در نمونه فرضی این پژوهش، ۴۲ درصد شرکت‌کنندگان گزارش کردند که ...»", "explanation": "جمله مقدار یک ویژگی را در نمونه گزارش می‌کند؛ بنابراین ادعای آماری است.", "answerId": "o2", "optionCount": 4, "options": CLAIM_TYPES},
+{"id": "q36", "stage": 1, "prompt": "برای بررسی جزئیات نتیجه یک کارآزمایی مشخص، کدام منبع را ابتدا ببینید؟", "claim": "«در کارآزمایی فرضی X، مداخله با تغییر پیامد همراه بود.»", "explanation": "برای تأیید طراحی، جمعیت و نتایج همان کارآزمایی، گزارش کامل مطالعه و در صورت نیاز پیوست‌ها یا پروتکل آن را بررسی کنید.", "answerId": "o1", "optionCount": 3, "options": [
+   {"id": "o1", "text": "گزارش کامل همان کارآزمایی و پیوست‌های مرتبط"},
+   {"id": "o2", "text": "خبر رسانه‌ای که نتیجه را خلاصه کرده", "why": "خبر جایگزین جزئیات روش و نتایج گزارش اصلی نیست."},
+   {"id": "o3", "text": "مقاله مروری که فقط به کارآزمایی اشاره کرده", "why": "مرور برای زمینه‌سازی مفید است، اما جزئیات همان مطالعه را باید در گزارش اصلی بررسی کرد."}]},
+{"id": "q37", "stage": 2, "prompt": "هنگام بازبینی رفرنس، با این ناسازگاری چه می‌کنید؟", "claim": "DOI ثبت‌شده به مقاله‌ای با عنوانی متفاوت از عنوان رفرنس می‌رسد.", "explanation": "ناسازگاری DOI و عنوان نشانه‌ای برای بررسی بیشتر است؛ رکورد ناشر و متن کامل را تطبیق دهید و تا رفع ابهام به آن استناد نکنید.", "answerId": "o1", "optionCount": 3, "options": [
+   {"id": "o1", "text": "فراداده DOI و رکورد ناشر را با عنوان، نویسندگان و متن کامل تطبیق دهم"},
+   {"id": "o2", "text": "عنوان رفرنس را بدون بررسی با عنوان صفحه DOI جایگزین کنم", "why": "ممکن است DOI به مقاله دیگری تعلق داشته باشد و این اصلاح، هویت منبع مورد استفاده را تأیید نمی‌کند."},
+   {"id": "o3", "text": "DOI را حذف کنم و رفرنس را بدون بررسی نگه دارم", "why": "حذف شناسه ناسازگار، صحت عنوان و محتوای منبع را ثابت نمی‌کند."}]},
+{"id": "q38", "stage": 3, "prompt": "دو مدخل فهرست منابع DOI یکسان دارند؛ پیش از نهایی‌کردن چه کنید؟", "claim": "دو رفرنس با قالب متفاوت، شناسه DOI یکسانی نشان می‌دهند.", "explanation": "هویت منبع را با رکورد ناشر تطبیق دهید؛ اگر دو مدخل به یک اثر تعلق دارند، یک مدخل را طبق شیوه‌نامه مقصد نگه دارید.", "answerId": "o1", "optionCount": 3, "options": [
+   {"id": "o1", "text": "عنوان و نویسندگان هر دو را بررسی و در صورت یکسان‌بودن اثر، مدخل تکراری را حذف کنم"},
+   {"id": "o2", "text": "یکی را فقط به‌دلیل تفاوت در نام نویسنده اول حذف کنم", "why": "تفاوت ظاهری ممکن است از خطای ورود اطلاعات باشد؛ ابتدا باید هویت اثر تأیید شود."},
+   {"id": "o3", "text": "هر دو را نگه دارم چون قالبشان متفاوت است", "why": "قالب متفاوت، یک اثر را به دو منبع مستقل تبدیل نمی‌کند."}]},
+{"id": "q39", "stage": 4, "prompt": "چه اطلاعاتی برای تفسیر این نتیجه لازم است؟", "claim": "در یک مطالعه فرضی، تفاوت کوچکی از نظر آماری معنادار گزارش شده اما اندازه اثر و فاصله اطمینان ذکر نشده است.", "explanation": "برای تفسیر اهمیت نتیجه، اندازه اثر و فاصله اطمینان را در کنار آستانه اهمیت بالینی و زمینه مطالعه بررسی کنید؛ معناداری آماری به‌تنهایی کافی نیست.", "answerId": "o1", "optionCount": 3, "options": [
+   {"id": "o1", "text": "اندازه اثر و فاصله اطمینان را بررسی و با اهمیت بالینی بسنجیم"},
+   {"id": "o2", "text": "نتیجه را مهم بالینی بدانیم چون از نظر آماری معنادار است", "why": "معناداری آماری به‌تنهایی بزرگی یا اهمیت اثر را نشان نمی‌دهد."},
+   {"id": "o3", "text": "اندازه اثر را نادیده بگیریم و فقط مقدار p را گزارش کنیم", "why": "بدون اندازه اثر و عدم‌قطعیت، دامنه و دقت نتیجه روشن نیست."}]}
 ];
 // flawed introductions (all examples are fictional)
 const INTRO_SETS=[
@@ -321,11 +656,11 @@ const DATA = validateData(QUESTIONS, INTRO_SETS);
 if (DATA.problems.length) console.warn('Data problems:', DATA.problems);
 
 /* ---------- scoring (no DOM) ---------- */
-const POINTS = { question: 10, claimType: 4, judgement: 5, fix: 5, calibration: 2, speed: 1 };
-const maxScore = (deck, set) => deck.length * (POINTS.question + POINTS.calibration) +
+const POINTS = { question: 10, claimType: 4, judgement: 5, fix: 5, speed: 1 };
+const maxScore = (deck, set) => deck.length * POINTS.question +
   (state.missionStage === 2 ? deck.length * POINTS.speed : 0) +
   (set && (state.introOnly || state.missionStage === null || state.missionStage === 4)
-    ? set.sentences.reduce((t, s) => t + POINTS.claimType + POINTS.calibration + POINTS.judgement + POINTS.calibration + (s.flawed ? POINTS.fix + POINTS.calibration : 0), 0)
+    ? set.sentences.reduce((t, s) => t + POINTS.claimType + POINTS.judgement + (s.flawed ? POINTS.fix : 0), 0)
     : 0);
 function rankText(score, max) {
   const p = max ? score / max : 0;
@@ -422,12 +757,7 @@ function resetRound(deck) {
 function award(correct, points, review) {
   if (correct) state.score += points; else state.missed.push(review);
 }
-function calibrationPoints(correct, confidence) {
-  if (confidence === 3) return 1;
-  if (correct && confidence >= 4 || !correct && confidence <= 2) return POINTS.calibration;
-  return 0;
-}
-function recordDecision(stage, correct, confidence, elapsedMs) {
+function recordDecision(stage, correct, elapsedMs) {
   state.runStats.total++;
   if (correct) state.runStats.correct++;
   if (elapsedMs > 0) {
@@ -443,10 +773,6 @@ function recordDecision(stage, correct, confidence, elapsedMs) {
     progress.skills[key].total++;
     if (correct) progress.skills[key].correct++;
   });
-  if (Number.isInteger(confidence) && confidence >= 1 && confidence <= 5) {
-    progress.calibrationError += Math.abs(confidence - (correct ? 5 : 1)) / 4;
-    progress.calibrationCount++;
-  }
   progress.totalDecisions++;
   if (correct) progress.correctDecisions++;
 }
@@ -491,26 +817,6 @@ const MISSION_INFO = [
   { title: 'Citation Architect', fa: 'معمار استناد', brief: 'قواعد APA و Vancouver را همراه با راستی‌آزمایی داده‌های کتاب‌شناختی تمرین کنید.', scene: 'پیش از تحویل مقاله، قالب و صحت هر رکورد را جداگانه کنترل کنید.', mechanic: 'Citation Repair' },
   { title: 'Scientific Editor', fa: 'ویراستار علمی', brief: 'پاراگراف مقدمه را از نظر پشتوانه، تناسب استناد، محدودیت روش و قطعیت ویرایش کنید.', scene: 'در نقش داور، یک مقدمه آموزشی و فرضی را جمله‌به‌جمله ممیزی کنید.', mechanic: 'Research Editor Challenge' }
 ];
-function confidencePicker(onSelect) {
-  let selected = null;
-  const choices = [
-    { value: 1, label: '۱ · خیلی کم' }, { value: 2, label: '۲ · کم' },
-    { value: 3, label: '۳ · متوسط' }, { value: 4, label: '۴ · زیاد' },
-    { value: 5, label: '۵ · خیلی زیاد' }
-  ];
-  const buttons = choices.map(choice => button(choice.label, () => {
-    selected = choice.value;
-    buttons.forEach((item, index) => item.setAttribute('aria-pressed', String(choices[index].value === selected)));
-    if (onSelect) onSelect(selected);
-  }, { 'aria-pressed': 'false' }));
-  return {
-    node: el('div', { className: 'confidence', role: 'group', 'aria-label': 'میزان اطمینان به تصمیم' },
-      el('p', {}, 'پیش از دیدن بازخورد، میزان اطمینان خود را مشخص کنید (۱ تا ۵):'),
-      el('div', { className: 'row' }, ...buttons)),
-    getValue: () => selected
-  };
-}
-
 /* Replaces the game card; moves focus to the new heading so keyboard and screen-reader users keep their place. */
 function setScreen(nodes, moveFocus = true) {
   game.replaceChildren(...nodes.filter(Boolean));
@@ -534,8 +840,6 @@ function metricCard(title, value, detail, ratio) {
 function renderDashboard() {
   const decisions = progress.totalDecisions;
   const accuracy = decisions ? Math.round(progress.correctDecisions / decisions * 100) : 0;
-  const calibration = progress.calibrationCount
-    ? Math.round((1 - progress.calibrationError / progress.calibrationCount) * 100) : 0;
   const bestRate = progress.recentRuns.reduce((best, run) => Math.max(best, run.max ? run.score / run.max : 0), 0);
   const trendRuns = progress.recentRuns.slice(-5);
   const trend = trendRuns.map((run, index) => {
@@ -560,6 +864,9 @@ function renderDashboard() {
     return metricCard(skill.title, stat.total ? `${fa(rate)}٪` : 'هنوز داده‌ای ثبت نشده',
       `${fa(stat.correct)} تصمیم درست از ${fa(stat.total)}`, rate);
   });
+  const nextStage = MISSION_INFO.findIndex((_, index) =>
+    index <= progress.unlockedStage && !progress.completedStages.includes(index));
+  const nextMission = nextStage >= 0 ? MISSION_INFO[nextStage] : null;
   const resetBox = el('div', { className: 'restart' });
   resetBox.append(button('شروع مجدد با پاک‌کردن پیشرفت', () => {
     const cancel = button('لغو', () => renderDashboard());
@@ -574,13 +881,13 @@ function renderDashboard() {
   dashboard.replaceChildren(...[
     el('h2', {}, 'داشبورد پژوهشگر'),
     storageWarning ? el('p', { className: 'status-note', role: 'status' }, storageWarning) : null,
+    !storageWarning ? el('p', { className: 'storage-note' },
+      'پیشرفت روی همین مرورگر و دستگاه ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر ممکن است از بین برود.') : null,
     el('p', {}, `سطح باز فعلی: ${fa(progress.unlockedStage + 1)} از ۵ · ${MISSION_INFO[progress.unlockedStage].fa}`),
     el('div', { className: 'metric-grid' },
       metricCard('امتیاز کل', fa(progress.totalScore), `بهترین دور: ${fa(progress.bestScore)}`, bestRate * 100),
       metricCard('مأموریت‌های تکمیل‌شده', `${fa(progress.completedStages.length)} از ۵`, `${fa(progress.totalRuns)} دور کامل`, progress.completedStages.length / 5 * 100),
-      metricCard('درستی تصمیم‌ها', `${fa(accuracy)}٪`, `${fa(progress.correctDecisions)} از ${fa(decisions)} تصمیم`, accuracy),
-      metricCard('کالیبراسیون اطمینان', progress.calibrationCount ? `${fa(calibration)}٪` : 'هنوز داده‌ای ثبت نشده',
-        'مقایسه اطمینان ۱ تا ۵ با درستی تصمیم', calibration)),
+      metricCard('درستی تصمیم‌ها', `${fa(accuracy)}٪`, `${fa(progress.correctDecisions)} از ${fa(decisions)} تصمیم`, accuracy)),
     el('h3', {}, 'نمایه مهارت‌ها'),
     el('div', { className: 'dashboard-grid' }, ...skills),
     el('h3', {}, 'روند پنج دور اخیر'),
@@ -590,7 +897,13 @@ function renderDashboard() {
       el('p', {}, 'با دست‌کم ۸۰٪ درستی و حداقل تعداد تصمیم لازم، نشان‌ها باز می‌شوند.'),
     el('h3', {}, 'مأموریت‌های باز'),
     el('p', {}, MISSION_INFO.filter((mission, index) => index <= progress.unlockedStage && !progress.completedStages.includes(index)).map(mission => mission.fa).join(' · ') || 'همه سطح‌های باز تکمیل شده‌اند.'),
-    button('رفتن به مأموریت‌ها', () => { showSection(document.getElementById('game')); renderStart(); }, { className: 'primary' }),
+    el('section', { className: 'next-step' },
+      el('h3', {}, nextMission ? 'پیشنهاد بعدی' : 'مسیر مأموریت‌ها تکمیل شد'),
+      el('p', {}, nextMission ? `${nextMission.fa}: ${nextMission.brief}` : 'برای مرور دوبارهٔ سناریوها، تمرین آزاد را شروع کنید.'),
+      button(nextMission ? 'شروع مأموریت پیشنهادی' : 'شروع تمرین آزاد',
+        () => { showSection(game); nextMission ? startMission(nextStage) : startGame(); },
+        { className: 'primary' })),
+    button('دیدن همهٔ مأموریت‌ها', () => { showSection(game); renderStart(); }),
     resetBox
   ].filter(Boolean));
 }
@@ -653,17 +966,19 @@ function renderRestart() {
 function renderStart(moveFocus = true) {
   if (questionTimer) { clearInterval(questionTimer); questionTimer = null; }
   const intro = DATA.intros.length > 0, total = buildCount();
+  const freeEstimateMinutes = Math.ceil(total * .7 + 4);
   if (!total && !intro) return setScreen([el('h2', {}, 'بازی در دسترس نیست'), el('p', { role: 'alert' }, 'داده‌های بازی ناقص است. راهنمای سریع و وب‌سایت‌های مفید همچنان در دسترس‌اند.')], moveFocus);
   const levels = MISSION_INFO.map((mission, stage) => {
     const unlocked = stage <= progress.unlockedStage;
     const completed = progress.completedStages.includes(stage);
     const stageQuestions = DATA.questions.filter(q => q.stage === stage).length;
+    const estimatedMinutes = Math.max(2, Math.ceil(stageQuestions * .7 + (stage === 4 ? 4 : 0)));
     return el('article', { className: 'level-card', 'aria-disabled': String(!unlocked) },
       el('h3', {}, `Level ${fa(stage + 1)} · ${mission.title}`),
       el('p', {}, mission.fa + (completed ? ' · تکمیل‌شده' : unlocked ? ' · باز' : ' · قفل')),
       el('p', {}, mission.scene),
       el('p', {}, `تمرکز: ${mission.brief}`),
-      el('p', { className: 'mission-progress' }, `مکانیک: ${mission.mechanic} · ${fa(stageQuestions)} پرونده${stage === 4 ? ' و آزمایشگاه مقدمه' : ''}`),
+      el('p', { className: 'mission-progress' }, `مکانیک: ${mission.mechanic} · ${fa(stageQuestions)} پرونده${stage === 4 ? ' و آزمایشگاه مقدمه' : ''} · زمان تقریبی: حدود ${fa(estimatedMinutes)} دقیقه`),
       button(unlocked ? completed ? 'تمرین دوباره' : 'شروع مأموریت' : 'پس از تکمیل سطح قبل باز می‌شود',
         () => startMission(stage), { disabled: !unlocked, className: unlocked ? '' : 'locked' }));
   });
@@ -671,15 +986,16 @@ function renderStart(moveFocus = true) {
     el('h2', {}, 'Reference Check | آزمایشگاه هوشمند ارزیابی شواهد و استناد علمی'),
     el('p', {}, 'مقاله‌تان برای ارسال آماده می‌شود. در نقش پژوهشگر، هر ادعا را به شواهد متناسب وصل کنید، کیفیت منبع را بسنجید و استنادهای مسئله‌دار را اصلاح کنید.'),
     el('div', { className: 'scenario' }, el('b', {}, 'اصل راهنما: '), 'درستی قالب استناد، جای تناسب علمی منبع با ادعا را نمی‌گیرد. سناریوها آموزشی و فرضی‌اند؛ بررسی آنلاین DOI، پس‌گیری یا محتوای مقاله انجام نمی‌شود.'),
+    el('p', { className: 'status-note' }, 'برای یادگیری مرحله‌به‌مرحله، از مأموریت بازِ سطح فعلی شروع کنید؛ تمرین آزاد برای مرور ترکیبی است و سطح جدیدی باز نمی‌کند.'),
     el('h2', {}, 'مسیر پیشرفت پژوهشگر'),
     el('p', { className: 'mission-progress' }, `سطح فعلی: ${fa(progress.unlockedStage + 1)} از ۵ · ${MISSION_INFO[progress.unlockedStage].fa}`),
     el('div', { className: 'level-grid' }, ...levels),
     el('h2', {}, 'تمرین آزاد'),
-    el('p', {}, `${fa(total)} پروندهٔ تصادفی از بانک سناریوها، سپس Introduction Evidence Lab. تمرین آزاد سطح‌های قفل‌شده را باز نمی‌کند.`),
+    el('p', {}, `${fa(total)} پروندهٔ تصادفی از بانک سناریوها، سپس Introduction Evidence Lab؛ زمان تقریبی: حدود ${fa(freeEstimateMinutes)} دقیقه. تمرین آزاد سطح‌های قفل‌شده را باز نمی‌کند.`),
     DATA.problems.length ? el('p', { role: 'alert' }, 'بخشی از داده‌های بازی ناقص است و کنار گذاشته شده است.') : null,
     total ? button('شروع تمرین آزاد', startGame, { className: 'primary', id: 'go' }) : null,
     ' ',
-    intro ? button('فقط مقدمه معیوب', startIntroOnly, { id: 'fl' }) : null
+    intro ? button('آزمون', startIntroOnly, { id: 'fl' }) : null
   ], moveFocus);
 }
 const buildCount = () => PICK_PER_STAGE.reduce((t, n, stage) => t + Math.min(n, DATA.questions.filter(q => q.stage === stage).length), 0);
@@ -715,8 +1031,7 @@ function renderQuestion() {
   const q = state.deck[state.index], total = state.deck.length;
   const options = shuffle(q.options);
   const feedback = el('div', { id: 'fb', role: 'status' }), actions = el('div', { id: 'next' });
-  const confidence = confidencePicker(() => buttons.forEach(item => { item.disabled = false; }));
-  const buttons = options.map(o => button(optionContent(o), () => answerQuestion(q, o, buttons, feedback, actions, confidence.getValue()), { disabled: true }));
+  const buttons = options.map(o => button(optionContent(o), () => answerQuestion(q, o, buttons, feedback, actions)));
   buttons.forEach((b, n) => b.dataset.option = options[n].id);
   const fill = el('i'); fill.style.width = `${state.index / total * 100}%`;
   const timer = state.missionStage === 2 ? el('p', { className: 'timer', role: 'timer', 'aria-live': 'off' }) : null;
@@ -739,31 +1054,28 @@ function renderQuestion() {
     timer,
     el('h2', {}, q.prompt),
     el('div', { className: 'claim' }, q.claim),
-    confidence.node,
-    el('p', { className: 'mission-progress' }, 'برای ثبت پاسخ، ابتدا میزان اطمینان را انتخاب کنید.'),
+    el('p', { className: 'question-note' }, 'سناریوها و اعداد آموزشی و فرضی‌اند؛ برای استناد واقعی، منبع اصلی و تاریخ داده را جداگانه بررسی کنید.'),
     el('div', { className: 'opts', role: 'group', 'aria-label': 'گزینه‌ها' }, ...buttons),
     feedback, actions,
     renderRestart()
   ]);
 }
 
-function answerQuestion(q, chosen, buttons, feedback, actions, confidence) {
-  if (!Number.isInteger(confidence) || confidence < 1 || confidence > 5) return;
+function answerQuestion(q, chosen, buttons, feedback, actions) {
   if (questionTimer) { clearInterval(questionTimer); questionTimer = null; }
   const correct = chosen.id === q.answerId;
   const elapsedMs = Math.max(0, Date.now() - state.activeStartedAt);
-  const calibration = calibrationPoints(correct, confidence);
   const speedBonus = state.missionStage === 2 && elapsedMs <= 60000 && correct ? POINTS.speed : 0;
   award(correct, POINTS.question, { text: q.claim, note: q.explanation });
-  state.score += calibration + (correct ? speedBonus : 0);
-  recordDecision(q.stage, correct, confidence, state.missionStage === 2 ? elapsedMs : 0);
+  state.score += correct ? speedBonus : 0;
+  recordDecision(q.stage, correct, state.missionStage === 2 ? elapsedMs : 0);
   saveProgress();
   buttons.forEach(b => {
     b.disabled = true;
     if (b.dataset.option === q.answerId) mark(b, true);
     else if (b.dataset.option === chosen.id) mark(b, false);
   });
-  renderAnswerFeedback(q, chosen, correct, feedback, confidence, calibration, speedBonus);
+  renderAnswerFeedback(q, chosen, correct, feedback, speedBonus);
   celebrate(correct, feedback);
   const includesIntro = state.missionStage === null || state.missionStage === 4;
   const next = button(state.index + 1 < state.deck.length ? 'پرونده بعدی' : includesIntro ? 'پرونده ویژه: مقدمه معیوب' : 'دیدن گزارش مأموریت', advance, { className: 'primary' });
@@ -771,11 +1083,18 @@ function answerQuestion(q, chosen, buttons, feedback, actions, confidence) {
   next.focus();
 }
 
-function renderAnswerFeedback(q, chosen, correct, target, confidence, calibration, speedBonus) {
+function renderAnswerFeedback(q, chosen, correct, target, speedBonus) {
   const parts = correct ? [q.explanation]
     : [el('br'), el('b', {}, 'چرا انتخاب شما نادرست است:'), ' ' + chosen.why, el('br'), el('b', {}, 'اصل درست:'), ' ' + q.explanation];
-  parts.push(el('br'), el('b', {}, 'کالیبراسیون اطمینان: '), `${fa(confidence)} از ۵ · امتیاز کالیبراسیون ${fa(calibration)}${speedBonus ? ' · امتیاز تصمیم به‌موقع ۱' : ''}.`);
+  if (speedBonus) parts.push(el('br'), 'پاسخ به‌موقع بود؛ ۱ امتیاز اضافه گرفتید.');
+  const otherOptions = q.options.filter(option => option.id !== q.answerId && (correct || option.id !== chosen.id));
+  const alternatives = otherOptions.length
+    ? el('details', {},
+      el('summary', {}, 'چرا گزینه‌های دیگر مناسب نیستند؟'),
+      el('ul', {}, ...otherOptions.map(option => el('li', {}, optionContent(option), ' — ', option.why))))
+    : null;
   target.append(el('p', {}, el('b', {}, correct ? 'درست است.' : 'این بار نه.'), ' ', ...parts));
+  if (alternatives) target.append(alternatives);
 }
 
 function renderIntroReview() {
@@ -861,68 +1180,54 @@ function renderSentence(s, onFinished) {
   const textId = 'text-' + s.id;
   const typeFeedback = el('div', { role: 'status' }), verdict = el('div', { role: 'status' });
   const fixArea = el('div'), fixResult = el('p', { role: 'status', className: 'res' });
-  const typeConfidence = confidencePicker(() => typeButtons.forEach(item => { item.disabled = false; }));
-  const typeButtons = INTRO_TYPE_OPTIONS.map(type => button(type, () => classify(type), { disabled: true }));
-  const confidence = confidencePicker(() => judges.forEach(item => { item.disabled = false; }));
-  const judges = [false, true].map(flawed => button(flawed ? 'نیاز به اصلاح دارد' : 'مناسب است', () => judge(flawed, confidence.getValue()), { 'aria-describedby': textId, disabled: true }));
+  const typeButtons = INTRO_TYPE_OPTIONS.map(type => button(type, () => classify(type)));
+  const judges = [false, true].map(flawed => button(flawed ? 'نیاز به اصلاح دارد' : 'مناسب است', () => judge(flawed), { 'aria-describedby': textId }));
 
   function classify(chosenType) {
-    const rating = typeConfidence.getValue();
-    if (!Number.isInteger(rating)) return;
     const correct = chosenType === INTRO_TYPE_BY_ID[s.id];
-    const calibration = calibrationPoints(correct, rating);
     award(correct, POINTS.claimType, { text: s.text, note: 'نوع ادعا: ' + INTRO_TYPE_BY_ID[s.id] });
-    state.score += calibration;
-    recordDecision(4, correct, rating, 0);
+    recordDecision(4, correct, 0);
     saveProgress();
     typeButtons.forEach(item => {
       item.disabled = true;
       if (item.textContent === INTRO_TYPE_BY_ID[s.id]) mark(item, true);
       else if (item.textContent === chosenType && !correct) mark(item, false);
     });
-    typeFeedback.append(el('p', {}, `نوع مناسب: ${INTRO_TYPE_BY_ID[s.id]}. ${correct ? 'درست تشخیص دادید.' : 'انتخاب شما: ' + chosenType + '.'} تعیین نوع ادعا به انتخاب سطح شواهد کمک می‌کند. اطمینان: ${fa(rating)} از ۵؛ امتیاز کالیبراسیون ${fa(calibration)}.`));
-    judges.forEach(item => { item.disabled = false; });
+    typeFeedback.append(el('p', {}, `نوع مناسب: ${INTRO_TYPE_BY_ID[s.id]}. ${correct ? 'درست تشخیص دادید.' : 'انتخاب شما: ' + chosenType + '.'} تعیین نوع ادعا به انتخاب سطح شواهد کمک می‌کند.`));
     judges[0].focus();
   }
-  function judge(saysFlawed, rating) {
-    if (!Number.isInteger(rating)) return;
+  function judge(saysFlawed) {
     const correct = saysFlawed === s.flawed;
-    const calibration = calibrationPoints(correct, rating);
     award(correct, POINTS.judgement, { text: s.text, note: s.reason });
-    state.score += calibration;
-    recordDecision(4, correct, rating, 0);
+    recordDecision(4, correct, 0);
     saveProgress();
     judges.forEach(b => b.disabled = true);
     mark(judges[Number(saysFlawed)], correct);
-    verdict.append(el('p', {}, el('b', {}, correct ? 'داوری درست.' : s.flawed ? 'این جمله نیاز به اصلاح دارد.' : 'این جمله مناسب است.'), ` ${s.reason} اطمینان: ${fa(rating)} از ۵؛ امتیاز کالیبراسیون ${fa(calibration)}.`));
+    verdict.append(el('p', {}, el('b', {}, correct ? 'داوری درست.' : s.flawed ? 'این جمله نیاز به اصلاح دارد.' : 'این جمله مناسب است.'), ` ${s.reason}`));
     celebrate(correct, verdict);
     if (s.flawed) renderFixes(correct); else onFinished();
   }
   function renderFixes(judgedRight) {
     const choices = shuffle([{ text: s.fix, good: true }, { text: s.wrongFix, good: false }]);
-    const fixConfidence = confidencePicker(() => buttons.forEach(item => { item.disabled = false; }));
     const buttons = choices.map(c => button(c.text, () => {
-      if (!Number.isInteger(fixConfidence.getValue())) return;
       // fix points count only when the first judgement was right; a wrong fix is still listed for review
-      const calibrated = calibrationPoints(c.good, fixConfidence.getValue());
       award(c.good, judgedRight ? POINTS.fix : 0, { text: s.text, note: 'اصلاح مناسب: ' + s.fix });
-      state.score += calibrated;
-      recordDecision(4, c.good, fixConfidence.getValue(), 0);
+      recordDecision(4, c.good, 0);
       saveProgress();
       buttons.forEach((b, n) => { b.disabled = true; if (choices[n].good) mark(b, true); else if (choices[n] === c) mark(b, false); });
-      fixResult.textContent = (c.good ? 'اصلاح درست است.' : 'این اصلاح مشکل «' + s.reason + '» را برطرف نمی‌کند.') + (judgedRight ? '' : ' چون داوری اول نادرست بود، امتیاز اصلاح ثبت نمی‌شود.') + ` اطمینان: ${fa(fixConfidence.getValue())} از ۵؛ امتیاز کالیبراسیون ${fa(calibrated)}.`;
+      fixResult.textContent = (c.good ? 'اصلاح درست است.' : 'این اصلاح مشکل «' + s.reason + '» را برطرف نمی‌کند.') + (judgedRight ? '' : ' چون داوری اول نادرست بود، امتیاز اصلاح ثبت نمی‌شود.');
       celebrate(c.good, fixResult);
       onFinished();
-    }, { disabled: true }));
-    fixArea.append(el('p', {}, '۳. کدام اصلاح مناسب است؟'), fixConfidence.node, el('div', { className: 'opts', role: 'group', 'aria-label': 'اصلاح‌ها' }, ...buttons), fixResult);
-    fixConfidence.node.querySelector('button').focus();
+    }));
+    fixArea.append(el('p', {}, '۳. کدام اصلاح مناسب است؟'), el('div', { className: 'opts', role: 'group', 'aria-label': 'اصلاح‌ها' }, ...buttons), fixResult);
+    buttons[0].focus();
   }
   return el('div', { className: 'claim', role: 'group', 'aria-labelledby': textId },
     el('p', { id: textId }, s.text), el('p', { className: 'src' }, 'منبع: ' + s.source),
     el('p', {}, '۱. نوع ادعای اصلی چیست؟'),
-    typeConfidence.node, el('div', { className: 'opts', role: 'group', 'aria-label': 'نوع ادعا' }, ...typeButtons), typeFeedback,
+    el('div', { className: 'opts', role: 'group', 'aria-label': 'نوع ادعا' }, ...typeButtons), typeFeedback,
     el('p', {}, '۲. آیا منبع و نحوه بیان این جمله برای ادعا مناسب است؟'),
-    confidence.node, el('div', { className: 'row' }, ...judges), verdict, fixArea);
+    el('div', { className: 'row' }, ...judges), verdict, fixArea);
 }
 
 function renderResult() {
@@ -940,9 +1245,7 @@ function renderResult() {
     el('div', { className: 'metric-grid' },
       metricCard('درستی تصمیم‌های این دور', `${fa(accuracy)}٪`, `${fa(state.runStats.correct)} درست از ${fa(state.runStats.total)}`, accuracy),
       metricCard('میانگین زمان پاسخ به پرونده‌ها', averageSeconds === null ? 'تمرین زمان‌دار انجام نشده' : `${fa(averageSeconds)} ثانیه`,
-        'در مأموریت بازرس منبع ثبت می‌شود', 0),
-      metricCard('کالیبراسیون اطمینان', progress.calibrationCount ? `${fa(Math.round((1 - progress.calibrationError / progress.calibrationCount) * 100))}٪` : 'داده‌ای نیست',
-        'مقایسه اطمینان انتخاب‌شده با درستی تصمیم', progress.calibrationCount ? (1 - progress.calibrationError / progress.calibrationCount) * 100 : 0)),
+        'در مأموریت بازرس منبع ثبت می‌شود', 0)),
     state.missionStage !== null ? el('p', { className: 'status-note', role: 'status' },
       passedStage ? `مأموریت با موفقیت تکمیل شد؛ ${state.missionStage < MISSION_INFO.length - 1 ? 'سطح بعدی باز شد.' : 'مسیر سطح‌بندی‌شده کامل است.'}`
         : 'برای بازشدن سطح بعد، در مأموریت جاری دست‌کم ۶۰٪ تصمیم‌های ثبت‌شده باید درست باشد.') : null,
@@ -972,19 +1275,27 @@ renderStart(false);
   const ctx = canvas && canvas.getContext && canvas.getContext('2d');
   if (!ctx) { toggle.hidden = true; return; }
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let moving = !still.matches, width = 0, height = 0, nodes = [], frame = 0, last = 0, time = 0;
-  try { const saved = localStorage.getItem('rd-motion'); if (saved) moving = saved === 'on'; } catch (e) { /* storage unavailable */ }
+  let moving = !still.matches, userMotionPreference = false, width = 0, height = 0, pixelRatio = 1;
+  let nodes = [], frame = 0, last = 0, time = 0;
+  try {
+    const saved = localStorage.getItem('rd-motion');
+    if (saved !== null) { moving = saved === 'on'; userMotionPreference = true; }
+  } catch (e) { /* storage unavailable */ }
 
   function resize() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const ratio = Math.min(window.devicePixelRatio || 1, window.innerWidth < 600 ? 1.25 : 1.75);
     width = window.innerWidth; height = window.innerHeight;
+    pixelRatio = ratio;
     canvas.width = width * ratio; canvas.height = height * ratio;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const count = Math.round(Math.min(70, Math.max(24, width * height / 15000)));
+    const density = width < 600 ? 26000 : 22000;
+    const maxNodes = width < 600 ? 28 : 56;
+    const count = Math.round(Math.min(maxNodes, Math.max(16, width * height / density)));
     nodes = Array.from({ length: count }, (_, n) => ({
       x: Math.random() * width, y: Math.random() * height,
-      vx: (Math.random() - .5) * 14, vy: (Math.random() - .5) * 14,   // pixels per second
-      r: n % 9 === 0 ? 3 : 1.5
+      vx: (Math.random() - .5) * (width < 600 ? 7 : 10),
+      vy: (Math.random() - .5) * (width < 600 ? 7 : 10),
+      r: n % 9 === 0 ? 2.5 : 1.25
     }));
     draw();
   }
@@ -995,20 +1306,23 @@ renderStart(false);
   }
   function draw() {
     ctx.clearRect(0, 0, width, height);
-    const size = Math.max(width, height) * .5;
-    glow(width * (.2 + .12 * Math.sin(time * .11)), height * (.25 + .1 * Math.cos(time * .13)), size, 'rgba(18,101,245,.22)');
-    glow(width * (.82 + .1 * Math.cos(time * .09)), height * (.7 + .12 * Math.sin(time * .12)), size, 'rgba(37,185,255,.13)');
-    ctx.lineWidth = 1;
+    const size = Math.max(width, height) * .42;
+    glow(width * (.2 + .09 * Math.sin(time * .09)), height * (.25 + .07 * Math.cos(time * .11)), size, 'rgba(18,101,245,.12)');
+    glow(width * (.82 + .07 * Math.cos(time * .08)), height * (.7 + .08 * Math.sin(time * .1)), size, 'rgba(37,185,255,.08)');
+    ctx.lineWidth = .8;
+    const maxDistance = width < 600 ? 105 : 125;
     for (let a = 0; a < nodes.length; a++) {
       for (let b = a + 1; b < nodes.length; b++) {
         const d = Math.hypot(nodes[a].x - nodes[b].x, nodes[a].y - nodes[b].y);
-        if (d > 130) continue;
-        ctx.strokeStyle = `rgba(37,185,255,${.3 * (1 - d / 130)})`;
+        if (d > maxDistance) continue;
+        ctx.strokeStyle = `rgba(37,185,255,${.18 * (1 - d / maxDistance)})`;
         ctx.beginPath(); ctx.moveTo(nodes[a].x, nodes[a].y); ctx.lineTo(nodes[b].x, nodes[b].y); ctx.stroke();
       }
     }
-    ctx.fillStyle = 'rgba(155,234,255,.65)';
-    nodes.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); });
+    nodes.forEach((p, index) => {
+      ctx.fillStyle = 'rgba(155,234,255,.65)';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    });
   }
   function tick(now) {
     frame = requestAnimationFrame(tick);
@@ -1023,16 +1337,42 @@ renderStart(false);
   }
   function apply() {
     cancelAnimationFrame(frame);
-    if (moving) frame = requestAnimationFrame(tick);
-    toggle.textContent = moving ? 'توقف حرکت پس‌زمینه' : 'حرکت پس‌زمینه';
+    const shouldAnimate = moving && !document.hidden;
+    if (shouldAnimate) {
+      last = 0;
+      frame = requestAnimationFrame(tick);
+    } else {
+      draw();
+    }
+    toggle.disabled = false;
+    toggle.textContent = moving ? 'توقف حرکت پس‌زمینه' : still.matches ? 'حرکت پس‌زمینه (کاهش حرکت فعال)' : 'حرکت پس‌زمینه';
+    toggle.setAttribute('aria-pressed', String(shouldAnimate));
   }
   toggle.addEventListener('click', () => {
     moving = !moving;
+    userMotionPreference = true;
     try { localStorage.setItem('rd-motion', moving ? 'on' : 'off'); } catch (e) { /* keep for this visit only */ }
     apply();
   });
-  // phones change the height while scrolling (address bar); only rebuild on real changes
-  window.addEventListener('resize', () => { if (window.innerWidth !== width || Math.abs(window.innerHeight - height) > 120) resize(); });
+  document.addEventListener('visibilitychange', apply);
+  if (still.addEventListener) {
+    still.addEventListener('change', () => {
+      if (!userMotionPreference) moving = !still.matches;
+      apply();
+    });
+  } else if (still.addListener) {
+    still.addListener(() => {
+      if (!userMotionPreference) moving = !still.matches;
+      apply();
+    });
+  }
+  window.addEventListener('resize', () => {
+    const nextRatio = Math.min(window.devicePixelRatio || 1, window.innerWidth < 600 ? 1.25 : 1.75);
+    if (window.innerWidth !== width || Math.abs(window.innerHeight - height) > 120 || nextRatio !== pixelRatio) {
+      resize();
+      apply();
+    }
+  }, { passive: true });
   resize(); apply();
 })();
 </script>
